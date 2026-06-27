@@ -42,9 +42,11 @@ NECK_SERVO_NR = 2
 HIP_SERVO_NR = 3
 LEFT_BACK_LEG_SERVO_NR = 4
 RIGHT_BACK_LEG_SERVO_NR = 5
+LEFT_FRONT_LEG_SERVO_OUT_NR = 6
+RIGHT_FRONT_LEG_SERVO_OUT_NR = 7
 
 # OTHER CONSTANTS
-TIME_BETWEEN_STEP = 0.1
+TIME_BETWEEN_STEP = 0.05
 
 LEG_FRONT_NEUTRAL = 90.0
 LEG_FRONT_DOWN = 30.0
@@ -97,6 +99,8 @@ class Walk:
         self.__set_servo_preset_value(WalkServoID.HIP, NECK_NEUTRAL)
         self.__set_servo_preset_value(WalkServoID.LEFT_BACK_LEG, LEG_BACK_NEUTRAL)
         self.__set_servo_preset_value(WalkServoID.RIGHT_BACK_LEG, LEG_BACK_NEUTRAL)
+        self.__set_servo_preset_value(WalkServoID.LEFT_FRONT_LEG_OUT, LEG_FRONT_NEUTRAL)
+        self.__set_servo_preset_value(WalkServoID.RIGHT_FRONT_LEG_OUT, LEG_FRONT_NEUTRAL)
 
         self.__running = False
 

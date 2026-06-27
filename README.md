@@ -8,8 +8,8 @@ version v0.6.3
 
 Install latest Pi OS (https://www.raspberrypi.com/software/) (at this moment bookwork, based on Debian 12)
 
-Fill in username: 	robo
-Password: 			????
+Fill in username: 	robohat
+Password: 		robohat
 
 update packages.
 
