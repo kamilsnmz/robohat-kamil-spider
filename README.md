@@ -1,57 +1,43 @@
-# 2022-2823-01.RaspberryRoboHat_2
+# robohat-kamil-spider
 
-This a library written in Python to access the robohat hardware.
+This repository contains the code used to run the physical Spider robot on the RoboHat-compatible Raspberry Pi setup.
 
-The more detailed hardware documentation for the RoboHat can be found at: https://ci-group.github.io/robohat/doc/html/index.html
+## Physical setup
 
-version v0.6.3
+To run the physical Spider robot:
 
-Install latest Pi OS (https://www.raspberrypi.com/software/) (at this moment bookwork, based on Debian 12)
+1. Flash or prepare the SD card with the required RoboHat repository and dependencies.
+2. Insert the SD card into the Raspberry Pi mounted on the robot.
+3. Power on the robot and connect to the Raspberry Pi over SSH using its IP address.
+4. Navigate to the RoboHat project folder.
+5. Run the physical control script.
 
-Fill in username: 	robohat
-Password: 		robohat
+## SSH access
 
-update packages.
+Use SSH to connect to the Raspberry Pi:
 
-	sudo apt update
-	sudo apt upgrade
+```bash
+ssh robohat@<RASPBERRY_PI_IP>
+```
 
-remove old packages and install new one to resolve a depenency
+Replace `<RASPBERRY_PI_IP>` with the actual IP address of the robot.
 
-	sudo apt remove python3-rpi.gpio
-	sudo apt install python3-rpi-lgpio
+## Run command
 
+After connecting, run:
 
-Be sure you update config.txt int the Raspberry boot partition.
-This is to enable the I2C ports which are needed.
+```bash
+cd /home/robohat/robohat/
+libcamerify python3 spider_behaviour_graph.py
+```
 
-replace the /boot/firmware/config.txt with the the config.txt on this repo in setup_files folder, to enable the I2C ports and the SPI ports
+## Notes
 
-create dir at user robo
+- The script `spider_behaviour_graph.py` starts the physical Spider robot behavior.
+- `libcamerify` is used so the camera can be accessed correctly from the Python script.
+- Make sure the RoboHat environment, camera access, and servo connections are set up before running the script.
 
-	mkdir /home/robo/bin
-	mkdir /home/robo/robohat
-	
-move files robo, servo, buzz_random into /home/robo/bin from thisn bin folder in this repo
+## Repository purpose
 
-add to /home/robo/.bashrc
-
-	export PATH="/home/robo/bin:$PATH"
-	
-	
-copy the dir robohatlib of this repo into the /home/robo/robohat	
-
-copy the dir testlib of this repo into /home/robo/robohat	
-	
-Make the files robo and servo executable
-
-	sudo chmod +x /home/robo/bin/robo
-	sudo chmod +x /home/robo/bin/servo
-	
-Copy SerTest.py into /home/robo/robohat	
-
-Copy Test.py into /home/robo/robohat	
-	
-by entering the command
-servo or robo you can test the robo
+This repository is intended for the hardware-side execution of the Spider robot experiments. The physical experiments were run on a RoboHat-compatible setup on the Raspberry Pi.
 
